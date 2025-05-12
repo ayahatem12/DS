@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Admindash</class>
+ <widget class="QMainWindow" name="Admindash">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Admin Dashboard</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: rgb(213, 244, 255);</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="titleLabel">
+    <property name="geometry">
+     <rect>
+      <x>450</x>
+      <y>30</y>
+      <width>300</width>
+      <height>60</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">
+      background-color: rgb(212, 223, 255);
+      color: rgb(120, 115, 255);
+      border: 2px solid #5b9bd5;
+      border-radius: 15px;
+      font: bold 22px &quot;Segoe UI&quot;;
+      qproperty-alignment: AlignCenter;
+     </string>
+    </property>
+    <property name="text">
+     <string>Dashboard</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="brandLabel">
+    <property name="geometry">
+     <rect>
+      <x>500</x>
+      <y>100</y>
+      <width>200</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">
+      color: rgb(0, 95, 143);
+      font: 600 20px &quot;Segoe UI&quot;;
+     </string>
+    </property>
+    <property name="text">
+     <string>El Beit Beitak</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="usersButton">
+    <property name="geometry">
+     <rect>
+      <x>200</x>
+      <y>200</y>
+      <width>300</width>
+      <height>80</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">
+      QPushButton {
+        background-color: #a1c4fd;
+        color: white;
+        border: 2px solid #5b9bd5;
+        border-radius: 15px;
+        font: bold 18px &quot;Segoe UI&quot;;
+      }
+      QPushButton:hover { background-color: #6dd5ed; }
+     </string>
+    </property>
+    <property name="text">
+     <string>Users</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="approvalButton">
+    <property name="geometry">
+     <rect>
+      <x>600</x>
+      <y>200</y>
+      <width>300</width>
+      <height>80</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">
+      QPushButton {
+        background-color: #a1c4fd;
+        color: white;
+        border: 2px solid #5b9bd5;
+        border-radius: 15px;
+        font: bold 18px &quot;Segoe UI&quot;;
+      }
+      QPushButton:hover { background-color: #6dd5ed; }
+     </string>
+    </property>
+    <property name="text">
+     <string>Approvals</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="applyButton">
+    <property name="geometry">
+     <rect>
+      <x>400</x>
+      <y>350</y>
+      <width>300</width>
+      <height>80</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">
+      QPushButton {
+        background-color: #48bb78;
+        color: white;
+        border: 2px solid #2c974b;
+        border-radius: 15px;
+        font: bold 18px &quot;Segoe UI&quot;;
+      }
+      QPushButton:hover { background-color: #38a169; }
+     </string>
+    </property>
+    <property name="text">
+     <string>Apply Changes</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1200</width>
+     <height>25</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

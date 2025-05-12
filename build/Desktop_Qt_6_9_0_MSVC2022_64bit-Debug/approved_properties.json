@@ -1,0 +1,24 @@
+[
+    {
+        "ID": 3,
+        "address": {
+            "government": "23131",
+            "region": "63231",
+            "streetNo": "53235"
+        },
+        "approval_time": "2025-05-13 02:51:18",
+        "area": 5463654,
+        "bathrooms_no": 64564,
+        "description": "SLKJKLKJKLMKL",
+        "has_garage": true,
+        "has_garden": false,
+        "has_pool": false,
+        "image_path": "C:/Users/ayayo/Pictures/.........2.png",
+        "pay_method": "Not specified",
+        "price": 2323,
+        "property_type": "Duplex",
+        "purpose": "Rent",
+        "rooms_no": 32223,
+        "square_footage": 32132
+    }
+]
