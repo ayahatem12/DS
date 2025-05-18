@@ -32,7 +32,6 @@ int main(int argc, char *argv[])
     testProp.setPrice(275000);
     testProp.setDescription("Cozy apartment in city center");
     testProp.setPropertyType("Apartment");
-    testProp.setPayMethod("Installments");
     testProp.setGarden(true);
     testProp.setPool(true);
     testProp.setGarage(true);
@@ -48,7 +47,6 @@ int main(int argc, char *argv[])
     luxuryProp.setPrice(8500000);
     luxuryProp.setDescription("Luxury villa with sea view");
     luxuryProp.setPropertyType("Villa");
-    luxuryProp.setPayMethod("Cash");
     luxuryProp.setGarden(false);
     luxuryProp.setPool(false);
     luxuryProp.setGarage(true);
@@ -57,8 +55,9 @@ int main(int argc, char *argv[])
     luxuryProp.setImagePath("C:/Users/ayayo/Desktop/DS_final_yarab/DS_final_yarab/photos");
     props.addToPending(luxuryProp);
 */
-// MainWindow w;
- Admindash w(admin);
+//MainWindow w;
+//Admindash w;
+  SignLog w;
     qDebug() << "MainWindow created";
     w.show();
 
@@ -66,6 +65,7 @@ int main(int argc, char *argv[])
     qDebug() << "Window shown";
 
     QObject::connect(&a, &QApplication::aboutToQuit, [&]() {
+        qDebug() << "Saving all data.............";
         fileManager.savePendingProperties(props.getPendingQueue());
         fileManager.saveApprovedProperties(props.getApprovedStack());
         fileManager.saveHighlightedProperties(props.getHighlightedprops());

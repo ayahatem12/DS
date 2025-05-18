@@ -10,7 +10,7 @@ int Property::PropertyID = 0;
 Property::Property()
     : square_footage(0), area(0), RoomsNo(0), BathroomsNo(0), price(0),
     garden(false), pool(false), garage(false),
-    PayMethod("Not specified"), PropertyType("Not specified"),  approvalDate(0), highlighted(false), imagePath(""),  purpose("Not specified")
+    PropertyType("Not specified"),  approvalDate(0), highlighted(false), imagePath(""),  purpose("Not specified")
 {
     add.government = "Unknown";
     add.region = "Unknown";
@@ -20,10 +20,10 @@ Property::Property()
 
 
 Property::Property( Address add, int square_footage, int area, int RoomsNo,
-                   int BathroomsNo, int price, string PayMethod, string description,
+                   int BathroomsNo, int price,  string description,
                    string type, bool garage, bool garden, bool pool, string purpose)
     : add(add), square_footage(square_footage), area(area), RoomsNo(RoomsNo),
-    BathroomsNo(BathroomsNo), price(price), PayMethod(PayMethod),
+    BathroomsNo(BathroomsNo), price(price),
     PropertyDescription(description), PropertyType(type), garden(garden),
     pool(pool), garage(garage), approvalDate(0) , highlighted(false), imagePath(""), purpose(purpose)
 
@@ -43,7 +43,7 @@ void Property::setArea(int area) { this->area = area; }
 void Property::setRoomsNo(int RoomsNo) { this->RoomsNo = RoomsNo; }
 void Property::setBathroomsNo(int Bathrooms) { this->BathroomsNo = Bathrooms; }
 void Property::setPrice(int price) { this->price = price; }
-void Property::setPayMethod(string PayMethod) { this->PayMethod = PayMethod; }
+//void Property::setPayMethod(string PayMethod) { this->PayMethod = PayMethod; }
 void Property::setDescription(string Description) { this->PropertyDescription = Description; }
 void Property::setPropertyType(string type) { this->PropertyType = type; }
 void Property::setGarden(bool garden) { this->garden = garden; }
@@ -87,7 +87,7 @@ int Property::getRoomsNo() const { return RoomsNo; }
 int Property::getBathroomsNo() const { return BathroomsNo; }
 int Property::getPrice() const { return price; }
 int Property::getID()const{return propID;}
-string Property::getPayMethod() const { return PayMethod; }
+string Property::getOwnergmail() const { return Ownergmail; }
 string Property::getDescription() const { return PropertyDescription; }
 string Property::getPropertyType() const { return PropertyType; }
 string Property::getPurpose() const { return purpose; }
@@ -126,7 +126,7 @@ QJsonObject Property::toJson() const {
     obj["price"] =price;
     obj["description"] = QString::fromStdString(PropertyDescription);
     obj["property_type"] =QString::fromStdString(PropertyType);
-    obj["pay_method"] = QString::fromStdString(PayMethod);
+    obj["Ownergmail"] = QString::fromStdString(Ownergmail);
     obj["has_garden"] = garden;
     obj["has_pool"] =pool;
     obj["has_garage"] = garage;
@@ -165,14 +165,14 @@ Property Property::fromJson(const QJsonObject& obj) {
     property.setPrice(obj["price"].toInt());
     property.setDescription(obj["description"].toString().toStdString());
     property.setPropertyType(obj["property_type"].toString().toStdString());
-    property.setPayMethod(obj["pay_method"].toString().toStdString());
+
     property.setGarden(obj["has_garden"].toBool());
     property.setPool(obj["has_pool"].toBool());
     property.setGarage(obj["has_garage"].toBool());
     property.setHighlight(obj["is_highlighted"].toBool());
     property.setImagePath(obj["image_path"].toString().toStdString());
     property.setPurpose(obj["purpose"].toString().toStdString());
-
+    property.setOwnergmail(obj["Ownergmail"].toString().toStdString());
     if (obj.contains("ID") && obj["ID"].isDouble()) {
         property.propID = obj["ID"].toInt();
         // Update PropertyID to avoid future conflicts

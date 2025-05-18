@@ -50,24 +50,24 @@ public:
         centralwidget->setObjectName("centralwidget");
         frame = new QFrame(centralwidget);
         frame->setObjectName("frame");
-        frame->setGeometry(QRect(960, 80, 381, 521));
+        frame->setGeometry(QRect(930, 70, 381, 521));
         frame->setStyleSheet(QString::fromUtf8("QFrame{border: 2px solid black; border-radius: 5px;}"));
         frame->setFrameShape(QFrame::Shape::StyledPanel);
         frame->setFrameShadow(QFrame::Shadow::Raised);
         usernameLineEdit = new QLineEdit(frame);
         usernameLineEdit->setObjectName("usernameLineEdit");
         usernameLineEdit->setGeometry(QRect(50, 150, 271, 31));
-        usernameLineEdit->setStyleSheet(QString::fromUtf8("\n"
-"color:black;"));
+        usernameLineEdit->setStyleSheet(QString::fromUtf8("color: rgb(0, 0, 0);\n"
+""));
         emailLineEdit = new QLineEdit(frame);
         emailLineEdit->setObjectName("emailLineEdit");
         emailLineEdit->setGeometry(QRect(50, 220, 271, 31));
         emailLineEdit->setStyleSheet(QString::fromUtf8("border-color: black;\n"
-"color:black;"));
+"color: rgb(0, 0, 0);"));
         passwordLineEdit = new QLineEdit(frame);
         passwordLineEdit->setObjectName("passwordLineEdit");
         passwordLineEdit->setGeometry(QRect(50, 290, 271, 31));
-        passwordLineEdit->setStyleSheet(QString::fromUtf8("color:black;"));
+        passwordLineEdit->setStyleSheet(QString::fromUtf8("color: rgb(0, 0, 0);"));
         passwordLineEdit->setEchoMode(QLineEdit::EchoMode::Password);
         signupButton = new QPushButton(frame);
         signupButton->setObjectName("signupButton");
@@ -100,7 +100,7 @@ public:
         phonenumberLineEdit = new QLineEdit(frame);
         phonenumberLineEdit->setObjectName("phonenumberLineEdit");
         phonenumberLineEdit->setGeometry(QRect(50, 350, 271, 31));
-        phonenumberLineEdit->setStyleSheet(QString::fromUtf8("color:black;"));
+        phonenumberLineEdit->setStyleSheet(QString::fromUtf8("color: rgb(0, 0, 0);"));
         phonenumberLineEdit->setEchoMode(QLineEdit::EchoMode::Password);
         label_2 = new QLabel(frame);
         label_2->setObjectName("label_2");
@@ -116,8 +116,8 @@ public:
 "background-color:transparent;"));
         label = new QLabel(centralwidget);
         label->setObjectName("label");
-        label->setGeometry(QRect(100, -20, 731, 701));
-        label->setPixmap(QPixmap(QString::fromUtf8(":/images/images/background2.jpg")));
+        label->setGeometry(QRect(100, -20, 711, 701));
+        label->setPixmap(QPixmap(QString::fromUtf8(":/images/images/WhatsApp Image 2025-05-17 at 22.56.18_87be4187.jpg")));
         label->setScaledContents(true);
         MainWindow2->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow2);

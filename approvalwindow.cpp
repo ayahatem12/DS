@@ -9,22 +9,102 @@
 #include <QTimer>
 #include "filemanager.h"
 #include <propertymanager.h>
-ApprovalWindow::ApprovalWindow( QWidget *parent)
-    : QDialog(parent), ui(new Ui::ApprovalWindow)
-{
-    ui->setupUi(this);
-    setAttribute(Qt::WA_DeleteOnClose, false);
-    connect(ui->approvelabel, &QPushButton::clicked, this, &ApprovalWindow::onApproveClicked);
-    connect(ui->rejectbutton, &QPushButton::clicked, this, &ApprovalWindow::onRejectClicked);
-    connect(ui->highlightCheckBox, &QCheckBox::toggled, this, &ApprovalWindow::onHighlightChanged);
-    if(props.hasPendingProperties())
-        loadNextProperty();
-    else {
-        showEmptyQueueMessage();
-        ui->approvelabel->setEnabled(false);
-        ui->rejectbutton->setEnabled(false);
+#include "propertycard.h"
 
+// approvalwindow.cpp
+ApprovalWindow::ApprovalWindow(QWidget *parent)
+    : QDialog(parent),
+    propertyCard(new PropertyCard(this)), // This is now properly initialized
+    approveButton(new QPushButton("Approve", this)),
+    rejectButton(new QPushButton("Reject", this)),
+    highlightCheckBox(new QCheckBox("Highlight Property", this)),
+    mainLayout(new QVBoxLayout(this))
+{
+    setWindowTitle("Property Approval");
+    setMinimumSize(800, 600);
+
+    setupUI();
+
+    if(props.hasPendingProperties()) {
+        loadNextProperty();
+    } else {
+        showEmptyQueueMessage();
+        approveButton->setEnabled(false);
+        rejectButton->setEnabled(false);
+        highlightCheckBox->setEnabled(false);
     }
+}
+
+void ApprovalWindow::setupUI()
+{
+
+    mainLayout->setContentsMargins(20, 20, 20, 20);
+    mainLayout->setSpacing(Qt::AlignCenter);
+
+   // mainLayout->addWidget(propertyCard);
+   QWidget *cardContainer = new QWidget(this);
+    QVBoxLayout *cardLayout = new QVBoxLayout(cardContainer);
+    cardLayout->addWidget(propertyCard);
+    cardLayout->setAlignment(Qt::AlignCenter);
+
+    mainLayout->addWidget(cardContainer);
+
+    // Button layout
+    QHBoxLayout *buttonLayout = new QHBoxLayout();
+    buttonLayout->setSpacing(15);
+
+    // Style buttons
+    approveButton->setStyleSheet(
+        "QPushButton {"
+        "  background: #48bb78;"
+        "  color: white;"
+        "  border: none;"
+        "  padding: 10px 20px;"
+        "  border-radius: 6px;"
+        "  font-weight: 600;"
+        "  min-width: 100px;"
+        "}"
+        "QPushButton:hover { background: #38a169; }"
+        "QPushButton:disabled { background: #cbd5e0; }"
+        );
+
+    rejectButton->setStyleSheet(
+        "QPushButton {"
+        "  background: #f56565;"
+        "  color: white;"
+        "  border: none;"
+        "  padding: 10px 20px;"
+        "  border-radius: 6px;"
+        "  font-weight: 600;"
+        "  min-width: 100px;"
+        "}"
+        "QPushButton:hover { background: #e53e3e; }"
+        "QPushButton:disabled { background: #cbd5e0; }"
+        );
+
+    highlightCheckBox->setStyleSheet(
+        "QCheckBox {"
+        "  color: #5a67d8;"
+        "  font-weight: 500;"
+        "  spacing: 8px;"
+        "}"
+        "QCheckBox::indicator {"
+        "  width: 20px;"
+        "  height: 20px;"
+        "}"
+        );
+
+    buttonLayout->addWidget(approveButton);
+    buttonLayout->addWidget(rejectButton);
+    buttonLayout->addWidget(highlightCheckBox);
+    buttonLayout->addStretch();
+
+    mainLayout->addLayout(buttonLayout);
+    propertyCard->findChild<QPushButton*>("favoriteButton")->hide();
+    propertyCard->findChild<QPushButton*>("emailButton")->hide();
+    connect(approveButton, &QPushButton::clicked, this, &ApprovalWindow::onApproveClicked);
+    connect(rejectButton, &QPushButton::clicked, this, &ApprovalWindow::onRejectClicked);
+    connect(highlightCheckBox, &QCheckBox::toggled, this, &ApprovalWindow::onHighlightChanged);
 }
 void ApprovalWindow::loadNextProperty()
 {
@@ -76,23 +156,81 @@ void ApprovalWindow::showTempMessage(const QString& message)
         if(tempMessageLabel) tempMessageLabel->hide();
     });
 }
+/*void ApprovalWindow::updatePropertyDisplay()
+{
+    PropertyCard *card = new PropertyCard;
+    QString features;
+    if(currentProperty.hasGarage())
+        features = "🚗Garage";
+    if(currentProperty.hasGarden())
+        features += " 🌳Garden";
+    if(currentProperty.hasPool())
+        features += " 🏊Pool";
+
+    QString address = QString::fromStdString(currentProperty.getGovernment()) + " , " +
+                      QString::fromStdString(currentProperty.getRegion()) + " , " +
+                      QString::fromStdString(currentProperty.getStreetNo());
+
+    card->setPropertyData(
+        currentProperty.getID(),
+        QString::fromStdString(currentProperty.getPropertyType()),
+        QString::number(currentProperty.getPrice()),
+        QString::number(currentProperty.getRoomsNo()),
+        address,
+        QString::fromStdString(currentProperty.getDescription()),
+        QString::number(currentProperty.getBathroomsNo()),
+        QString::number(currentProperty.getArea()),
+        QString::number(currentProperty.getSquareFootage()),
+        QString::fromStdString(currentProperty.getPurpose()),
+        features,
+        QPixmap(QString::fromStdString(currentProperty.getImagePath())),
+        QDateTime::fromSecsSinceEpoch(currentProperty.getApprovalDateTime())
+        );
+   // propertyCards.append(card);
+}*/
 void ApprovalWindow::updatePropertyDisplay()
 {
-    ui->addresslabel->setText(QString::fromStdString(currentProperty.getAddress()));
-    ui->pricelabel->setText("$" + QString::number(currentProperty.getPrice()));
-    ui->Descriptionlabel->setText(QString::fromStdString(currentProperty.getDescription()));
-    ui->bathroomlabel->setText(QString::number(currentProperty.getBathroomsNo()));
-    ui->footagelabel->setText(QString::number(currentProperty.getSquareFootage()));
-    ui->garagelabel->setChecked(currentProperty.hasGarage());
-    ui->poollabel->setChecked(currentProperty.hasPool());
-    ui->gardenlabel->setChecked(currentProperty.hasGarden());
-    ui->roomlabel->setText(QString::number(currentProperty.getRoomsNo()));
-    ui->gardenlabel->setEnabled(false);
-    ui->poollabel->setEnabled(false);
-    ui->garagelabel->setEnabled(false);
-    ui->highlightCheckBox->setChecked(currentProperty.IsHighlighted());
+    if (!props.hasPendingProperties()) return;
+
+    Property currentProperty = props.getPendingQueue().front();
+
+    QString features;
+    if(currentProperty.hasGarage())
+        features = "🚗 Garage";
+    if(currentProperty.hasGarden())
+        features += " 🌳 Garden";
+    if(currentProperty.hasPool())
+        features += " 🏊 Pool";
+
+    QString address = QString::fromStdString(currentProperty.getGovernment()) + ", " +
+                      QString::fromStdString(currentProperty.getRegion()) + ", " +
+                      QString::fromStdString(currentProperty.getStreetNo());
+
+    propertyCard->setPropertyData(
+        currentProperty.getID(),
+        QString::fromStdString(currentProperty.getPropertyType()),
+        QString::number(currentProperty.getPrice()),
+        QString::number(currentProperty.getRoomsNo()),
+        address,
+        QString::fromStdString(currentProperty.getDescription()),
+        QString::number(currentProperty.getBathroomsNo()),
+        QString::number(currentProperty.getArea()),
+        QString::number(currentProperty.getSquareFootage()),
+        QString::fromStdString(currentProperty.getPurpose()),
+        features,
+        QPixmap(QString::fromStdString(currentProperty.getImagePath())),
+        QDateTime::fromSecsSinceEpoch(currentProperty.getApprovalDateTime())
+        );
+
+    // Update highlight checkbox state
+   /* highlightCheckBox->setChecked(currentProperty.IsHighlighted());
+    propertyCard->setStyleSheet(
+        "#dateLabel { display: none; }"  // Hide by object name
+        // OR
+        "QLabel[text*='PM'], QLabel[text*='AM'] { visibility: hidden; }"
+        );*/
 }
-void ApprovalWindow::onApproveClicked()
+/*void ApprovalWindow::onApproveClicked()
 {
 
 
@@ -105,13 +243,35 @@ void ApprovalWindow::onApproveClicked()
             loadNextProperty();
         } else {
             showEmptyQueueMessage();
-            ui->approvelabel->setEnabled(false);
-            ui->rejectbutton->setEnabled(false);
-            ui->highlightCheckBox->setEnabled(false);
+            //ui->approvelabel->setEnabled(false);
+            //ui->rejectbutton->setEnabled(false);
+           // ui->highlightCheckBox->setEnabled(false);
         }
     }
 
 
+}*/
+void ApprovalWindow::onApproveClicked()
+{
+    PropertyManager& props = PropertyManager::getInstance();
+
+    if (props.hasPendingProperties()) {
+        // Store current property ID before approval
+        int currentId = props.getPendingQueue().front().getID();
+
+        props.approveNextProperty();
+        showTempMessage("✓ Property Approved Successfully!");
+
+        // Debug the operation
+        qDebug() << "Approved property ID:" << currentId;
+        qDebug() << "Remaining pending:" << props.getPendingQueue().size();
+
+        if (props.hasPendingProperties()) {
+            loadNextProperty();
+        } else {
+            showEmptyQueueMessage();
+        }
+    }
 }
 void ApprovalWindow::onRejectClicked()
 {
@@ -125,9 +285,7 @@ void ApprovalWindow::onRejectClicked()
             loadNextProperty();
         } else {
             showEmptyQueueMessage();
-            ui->approvelabel->setEnabled(false);
-            ui->rejectbutton->setEnabled(false);
-            ui->highlightCheckBox->setEnabled(false);
+
         }
     }
 
@@ -198,22 +356,23 @@ void ApprovalWindow::showEmptyQueueMessage()
                                 "QPushButton:hover { background: %2; }"
                                 ).arg(mediumBlue, darkBlue));
 
-    // Layout adjustments
+
     layout->addWidget(icon);
-    layout->addSpacing(5);  // Reduced space after icon
+    layout->addSpacing(5);
     layout->addWidget(title);
-    layout->addSpacing(5);  // Reduced space after title
+    layout->addSpacing(5);
     layout->addWidget(desc);
-    layout->addSpacing(15); // Space before button remains larger
+    layout->addSpacing(15);
     layout->addWidget(closeBtn, 0, Qt::AlignCenter);
 
-    // Slightly more compact size
-    emptyMessageWidget->setFixedSize(300, 230); // Height reduced from 250 to 230
+
+    emptyMessageWidget->setFixedSize(300, 230);
 
     emptyMessageWidget->move(
         (width() - emptyMessageWidget->width()) / 2,
         (height() - emptyMessageWidget->height()) / 2
         );
+
     connect(closeBtn, &QPushButton::clicked, emptyMessageWidget, &QWidget::deleteLater);
 
     emptyMessageWidget->show();
@@ -222,6 +381,6 @@ void ApprovalWindow::showEmptyQueueMessage()
 
 ApprovalWindow::~ApprovalWindow()
 {
-    delete ui;
+    //delete ui;
 }
 

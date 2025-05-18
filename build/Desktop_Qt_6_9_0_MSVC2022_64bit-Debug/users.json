@@ -1,0 +1,78 @@
+[
+    {
+        "email": "aya@gmail.com",
+        "favorites": [
+            {
+                "ID": 17,
+                "Ownergmail": "",
+                "address": {
+                    "government": "ssss",
+                    "region": "ss",
+                    "streetNo": "ss"
+                },
+                "approval_time": "2025-05-17 22:07:43",
+                "area": 11,
+                "bathrooms_no": 54,
+                "description": "ssssssssssss",
+                "has_garage": false,
+                "has_garden": true,
+                "has_pool": false,
+                "image_path": "C:/Users/ayayo/Pictures/f2.png",
+                "price": 654,
+                "property_type": "Apartment",
+                "purpose": "Sell",
+                "rooms_no": 564,
+                "square_footage": 5145
+            },
+            {
+                "ID": 9,
+                "Ownergmail": "",
+                "address": {
+                    "government": "aaaaaaaaaaa",
+                    "region": "aaaaaaaaaaa",
+                    "streetNo": "aaaaaaaaaaaa"
+                },
+                "approval_time": "2025-05-17 21:02:40",
+                "area": 5,
+                "bathrooms_no": 55,
+                "description": "sadd",
+                "has_garage": false,
+                "has_garden": true,
+                "has_pool": false,
+                "image_path": "C:/Users/ayayo/Pictures/2.jpg",
+                "price": 5,
+                "property_type": "Villa",
+                "purpose": "Rent",
+                "rooms_no": 564,
+                "square_footage": 656
+            },
+            {
+                "ID": 3,
+                "Ownergmail": "aya@gmail.com",
+                "address": {
+                    "government": "ddas",
+                    "region": "ads",
+                    "streetNo": "ad"
+                },
+                "approval_time": "2025-05-18 07:20:02",
+                "area": 21321,
+                "bathrooms_no": 55,
+                "description": "afds",
+                "has_garage": false,
+                "has_garden": false,
+                "has_pool": true,
+                "image_path": "C:/Users/ayayo/Pictures/2.jpg",
+                "price": 132,
+                "property_type": "Duplex",
+                "purpose": "Sell",
+                "rooms_no": 1,
+                "square_footage": 2313
+            }
+        ],
+        "password": "1234",
+        "phone": "010",
+        "properties": [
+        ],
+        "username": "aya"
+    }
+]

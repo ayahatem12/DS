@@ -100,7 +100,7 @@ public:
         Admindash->setCentralWidget(centralwidget);
         menubar = new QMenuBar(Admindash);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 1200, 25));
+        menubar->setGeometry(QRect(0, 0, 1200, 26));
         Admindash->setMenuBar(menubar);
         statusbar = new QStatusBar(Admindash);
         statusbar->setObjectName("statusbar");

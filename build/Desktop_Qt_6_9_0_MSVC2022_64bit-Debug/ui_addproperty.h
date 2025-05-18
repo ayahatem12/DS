@@ -100,6 +100,7 @@ public:
 "    border: 1px solid #336699;\n"
 "    padding: 4px;\n"
 "    border-radius: 4px;\n"
+"	color: rgb(0, 0, 0);\n"
 "}"));
         label_2 = new QLabel(centralwidget);
         label_2->setObjectName("label_2");
@@ -113,6 +114,7 @@ public:
         lineEdit_2->setObjectName("lineEdit_2");
         lineEdit_2->setGeometry(QRect(110, 420, 113, 26));
         lineEdit_2->setStyleSheet(QString::fromUtf8("QLineEdit {\n"
+"	color: rgb(0, 0, 0);\n"
 "    background-color: #F2F8FC;\n"
 "    border: 1px solid #336699;\n"
 "    padding: 4px;\n"
@@ -134,6 +136,7 @@ public:
 "    border: 1px solid #336699;\n"
 "    padding: 4px;\n"
 "    border-radius: 4px;\n"
+"	color: rgb(0, 0, 0);\n"
 "}"));
         label_4 = new QLabel(centralwidget);
         label_4->setObjectName("label_4");
@@ -147,6 +150,7 @@ public:
         lineEdit_4->setObjectName("lineEdit_4");
         lineEdit_4->setGeometry(QRect(240, 300, 113, 26));
         lineEdit_4->setStyleSheet(QString::fromUtf8("QLineEdit {\n"
+"	color: rgb(0, 0, 0);\n"
 "    background-color: #F2F8FC;\n"
 "    border: 1px solid #336699;\n"
 "    padding: 4px;\n"
@@ -172,6 +176,7 @@ public:
         lineEdit_5->setObjectName("lineEdit_5");
         lineEdit_5->setGeometry(QRect(240, 360, 113, 26));
         lineEdit_5->setStyleSheet(QString::fromUtf8("QLineEdit {\n"
+"	color: rgb(0, 0, 0);\n"
 "    background-color: #F2F8FC;\n"
 "    border: 1px solid #336699;\n"
 "    padding: 4px;\n"
@@ -205,14 +210,15 @@ public:
         label_13->setScaledContents(true);
         label_14 = new QLabel(centralwidget);
         label_14->setObjectName("label_14");
-        label_14->setGeometry(QRect(50, 40, 81, 41));
+        label_14->setGeometry(QRect(50, 40, 111, 41));
         label_14->setStyleSheet(QString::fromUtf8("QLabel{color:rgb(0, 95, 143);background-color:transparent;\n"
 "font: 700 9pt \"Segoe UI\";}"));
-        label_14->setScaledContents(false);
+        label_14->setScaledContents(true);
         lineEdit_6 = new QLineEdit(centralwidget);
         lineEdit_6->setObjectName("lineEdit_6");
         lineEdit_6->setGeometry(QRect(90, 550, 961, 201));
         lineEdit_6->setStyleSheet(QString::fromUtf8("QLineEdit {\n"
+"	color: rgb(0, 0, 0);\n"
 "    background-color: #F2F8FC;\n"
 "    border: 1px solid #336699;\n"
 "    padding: 4px;\n"
@@ -238,6 +244,9 @@ public:
 "  background-color: #F2F8FC;\n"
 "    font-weight: bold;\n"
 "    font-size: 28px;\n"
+"  border: 1px solid #336699;\n"
+"    padding: 4px;\n"
+"    border-radius: 4px;\n"
 "}"));
         imagePreviewLabel->setScaledContents(true);
         imagePreviewLabel->setMargin(5);
@@ -390,11 +399,13 @@ public:
 "    border: 1px solid #336699;\n"
 "    padding: 4px;\n"
 "    border-radius: 4px;\n"
+"	color: rgb(0, 0, 0);\n"
 "}"));
         lineEdit_8 = new QLineEdit(groupBox_3);
         lineEdit_8->setObjectName("lineEdit_8");
         lineEdit_8->setGeometry(QRect(140, 100, 133, 32));
         lineEdit_8->setStyleSheet(QString::fromUtf8("QLineEdit {\n"
+"	color: rgb(0, 0, 0);\n"
 "    background-color: #F2F8FC;\n"
 "    border: 1px solid #336699;\n"
 "    padding: 4px;\n"
@@ -404,6 +415,7 @@ public:
         lineEdit_9->setObjectName("lineEdit_9");
         lineEdit_9->setGeometry(QRect(150, 170, 133, 32));
         lineEdit_9->setStyleSheet(QString::fromUtf8("QLineEdit {\n"
+"	color: rgb(0, 0, 0);\n"
 "    background-color: #F2F8FC;\n"
 "    border: 1px solid #336699;\n"
 "    padding: 4px;\n"
@@ -436,7 +448,7 @@ public:
         addproperty->setCentralWidget(centralwidget);
         menubar = new QMenuBar(addproperty);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 1637, 21));
+        menubar->setGeometry(QRect(0, 0, 1637, 25));
         addproperty->setMenuBar(menubar);
         statusbar = new QStatusBar(addproperty);
         statusbar->setObjectName("statusbar");

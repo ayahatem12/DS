@@ -1,3 +1,4 @@
+
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QVBoxLayout>
@@ -6,12 +7,13 @@
 #include"admindash.h"
 #include"stack"
 #include"property.h"
+#include "compareproperties.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
-    , editUserWindow(nullptr)
-    ,addPropertyWindow(nullptr)
+
+
 
 {
     ui->setupUi(this);
@@ -63,7 +65,7 @@ MainWindow::MainWindow(QWidget *parent)
         ui->bedBathPopup->show();
     });
 
-
+connect(ui->comparePropertyButton, &QPushButton::clicked, this, &MainWindow::onComparePropertyClicked);
 
     // Add bedroom radio buttons to group
     bedGroup->addButton(ui->radioStudio);
@@ -121,7 +123,7 @@ void MainWindow::createSampleData()
                               ,QString::number(props.getHighlightedprops().top().getBathroomsNo()),QString::number(props.getHighlightedprops().top().getArea()),QString::number(props.getHighlightedprops().top().getSquareFootage()),QString::fromStdString(props.getHighlightedprops().top().getPurpose()),features,QPixmap(QString::fromStdString(props.getHighlightedprops().top().getImagePath()))
                               ,QDateTime::fromSecsSinceEpoch(props.getHighlightedprops().top().getApprovalDateTime()));
         propertyCards.append(card);
-       props.getHighlightedprops().pop();
+        props.getHighlightedprops().pop();
     }
 
 
@@ -325,25 +327,26 @@ void MainWindow::filterData(){
 }
 
 
-void MainWindow::on_profilePushButton_clicked()
-{
-    if (editUserWindow) {
-        editUserWindow->disconnect();
-        editUserWindow->deleteLater(); //Clean up previous instance
-    }
 
-    // Create new window
-    editUserWindow = new EditUser(this);
-    editUserWindow->setAttribute(Qt::WA_DeleteOnClose);
-
-    // Connect AFTER creation
-    connect(editUserWindow, &EditUser::destroyed,
-            this, &MainWindow::show);
-
-    editUserWindow->show();
+void MainWindow::on_profilePushButton_clicked() {
+    QWidget* currentWindow = this;
+    windowStack.push(currentWindow);
     this->hide();
 
+    EditUser *editUserWindow=new EditUser;
+    connect(editUserWindow, &EditUser::requestGoBack, this, [=]() {
+        editUserWindow->close();
+        if (!windowStack.empty()) {
+            QWidget* previous = windowStack.top();
+            windowStack.pop();
+            previous->show();
+        }
+    });
+
+    editUserWindow->show();
 }
+
+
 
 void MainWindow::on_homePushButton_clicked()
 {
@@ -370,26 +373,50 @@ void MainWindow::on_findButton_clicked()
     filterData();
 }
 
-void MainWindow::on_adddPropertyButton_clicked()
-{
-    if (addPropertyWindow) {
-        addPropertyWindow->disconnect();
-        addPropertyWindow->deleteLater(); //Clean up previous instance
-    }
 
-    // Create new window
-    addPropertyWindow = new addproperty(this);
-    addPropertyWindow->setAttribute(Qt::WA_DeleteOnClose);
 
-    // Connect AFTER creation
-    connect(addPropertyWindow, &addproperty::destroyed,
-            this, &MainWindow::show);
-
-    addPropertyWindow->show();
+void MainWindow::on_adddPropertyButton_clicked() {
+    QWidget* currentWindow = this;
+    windowStack.push(currentWindow);
     this->hide();
+
+    addproperty* addWindow = new addproperty();
+    connect(addWindow, &addproperty::requestGoBack, this, [=]() {
+        addWindow->close();
+        if (!windowStack.empty()) {
+            QWidget* previous = windowStack.top();
+            windowStack.pop();
+            previous->show();
+        }
+    });
+
+    addWindow->show();
+}
+void MainWindow::on_favoritePushButton_clicked(){
+    QWidget* currentWindow = this;
+    windowStack.push(currentWindow);
+    this->hide();
+
+    favorites *favoritesWindow=new favorites();
+    connect(favoritesWindow, &favorites::requesttoGoBack,this,[=](){
+        favoritesWindow->close();
+        if (!windowStack.empty()) {
+            QWidget* previous = windowStack.top();
+            windowStack.pop();
+            previous->show();
+        }
+
+
+    });
+    favoritesWindow->show();
 }
 
-
+void MainWindow::onComparePropertyClicked() {
+    if (!compareWindow) {
+        compareWindow = new compareproperties(this);
+    }
+    compareWindow->show();
+}
 
 
 void MainWindow::on_searchAddress_textEdited(const QString &arg1) {
@@ -426,3 +453,23 @@ void MainWindow::showTempMessage(const QString& message)
 
 
 }
+
+// void MainWindow::on_favoritePushButton_clicked()
+// {
+//     if (favoritesWindow) {
+//         favoritesWindow->disconnect();
+//         favoritesWindow->deleteLater(); //Clean up previous instance
+//     }
+
+//     // Create new window
+//     favoritesWindow = new favorites(this);
+//     favoritesWindow->setAttribute(Qt::WA_DeleteOnClose);
+
+//     // Connect AFTER creation
+//     connect(favoritesWindow, &addproperty::destroyed,
+//             this, &MainWindow::show);
+
+//     favoritesWindow->show();
+//     this->hide();
+// }
+

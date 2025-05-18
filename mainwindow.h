@@ -1,3 +1,4 @@
+
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
@@ -18,7 +19,9 @@
 #include<QTimer>
 #include <filemanager.h>
 #include <propertymanager.h>
-
+#include"favorites.h"
+#include<QStack>
+#include "compareproperties.h"
 using namespace std;
 
 
@@ -52,11 +55,13 @@ private slots:
 
     void on_searchAddress_textEdited(const QString &arg1);
 
+    void on_favoritePushButton_clicked();
+
+void onComparePropertyClicked();
 private:
     QLabel* tempMessageLabel = nullptr;
     Ui::MainWindow *ui;
-    EditUser *editUserWindow;
-    addproperty *addPropertyWindow;
+    QStack<QWidget*> windowStack;
 
     QVector<PropertyCard*> propertyCards;
     QWidget *scrollWidget;
@@ -67,9 +72,9 @@ private:
     void filterData();
     void search(const QString& prefix);
     User user;
-
+compareproperties* compareWindow = nullptr;
     //Admindash adminDashboard; // Assuming this is created somewhere
-   Admin admin; //= adminDashboard.admin;
+    Admin admin; //= adminDashboard.admin;
 
     PropertyManager& props = PropertyManager::getInstance();
 
@@ -78,6 +83,3 @@ private:
     QButtonGroup *bathGroup = new QButtonGroup(this);
 };
 #endif // MAINWINDOW_H
-
-
-

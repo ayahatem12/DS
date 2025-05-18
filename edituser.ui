@@ -166,7 +166,7 @@ QPushButton:pressed {
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="resourcs.qrc">:/images/images/WhatsApp Image 2025-04-25 at 15.27.22_c5ce9a4e.jpg</pixmap>
+      <pixmap>:/images/images/WhatsApp Image 2025-04-25 at 15.27.22_c5ce9a4e.jpg</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -283,7 +283,7 @@ QPushButton:pressed {
      <string/>
     </property>
     <property name="pixmap">
-     <pixmap resource="resourcs.qrc">:/images/images/WhatsApp Image 2025-04-25 at 15.27.34_99fe4211.jpg</pixmap>
+     <pixmap>:/images/images/WhatsApp Image 2025-04-25 at 15.27.34_99fe4211.jpg</pixmap>
     </property>
     <property name="scaledContents">
      <bool>true</bool>
@@ -442,7 +442,7 @@ QPushButton:pressed {
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="resourcs.qrc">:/images/images/WhatsApp Image 2025-04-25 at 15.27.22_c5ce9a4e.jpg</pixmap>
+      <pixmap>:/images/images/WhatsApp Image 2025-04-25 at 15.27.22_c5ce9a4e.jpg</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -596,7 +596,7 @@ QPushButton:pressed {
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="resourcs.qrc">:/images/images/WhatsApp Image 2025-04-25 at 15.27.22_c5ce9a4e.jpg</pixmap>
+      <pixmap>:/images/images/WhatsApp Image 2025-04-25 at 15.27.22_c5ce9a4e.jpg</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -637,6 +637,31 @@ QPushButton:pressed {
      <string>Edit Username</string>
     </property>
    </widget>
+   <widget class="QPushButton" name="homePushButton">
+    <property name="geometry">
+     <rect>
+      <x>80</x>
+      <y>-10</y>
+      <width>111</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background: transparent;
+    border: none;
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -644,14 +669,12 @@ QPushButton:pressed {
      <x>0</x>
      <y>0</y>
      <width>1639</width>
-     <height>26</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources>
-  <include location="resourcs.qrc"/>
- </resources>
+ <resources/>
  <connections/>
 </ui>

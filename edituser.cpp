@@ -45,7 +45,7 @@ EditUser::~EditUser()
 //     QString enteredEmail = ui->lineEdit_6->text();  // Get email from QLineEdit
 
 //     // Get the filename for the user data
-//     QString filename = "C:\\DSfinal\\users.json";
+//     QString filename = "C:\Users\ayayo\Documents\DSprojectAYA\users.json";
 
 //     // Load users data from the file
 //     User::loadAllUsersFromFile(filename);
@@ -91,7 +91,7 @@ void EditUser::on_editPhoneNumberClicked() {
 // Slot for saving the changes to the username
 void EditUser::on_saveChangesUsernameClicked() {
     /* QString enteredEmail = ui->lineEdit_6->text();  */// Get email from QLineEdit
-    QString filename = "C:\\DSfinal\\users.json";
+    QString filename = "C:\Users\ayayo\Documents\DSprojectAYA\users.json";
 
     // Load users data from the file
     User::loadAllUsersFromFile(filename);
@@ -110,7 +110,7 @@ void EditUser::on_saveChangesUsernameClicked() {
 // Slot for saving the changes to the password
 void EditUser::on_saveChangesPasswordClicked() {
     /*    QString enteredEmail = ui->lineEdit_6->text();*/  // Get email from QLineEdit
-    QString filename = "C:\\DSfinal\\users.json";
+    QString filename = "C:\Users\ayayo\Documents\DSprojectAYA\users.json";
 
 
     // Load users data from the file
@@ -134,7 +134,7 @@ void EditUser::on_saveChangesPasswordClicked() {
 // Slot for saving the changes to the phone number
 void EditUser::on_saveChangesPhoneClicked() {
     /*   QString enteredEmail = ui->lineEdit_6->text();*/  // Get email from QLineEdit
-    QString filename = "C:\\DSfinal\\users.json";
+    QString filename = "C:\Users\ayayo\Documents\DSprojectAYA\users.json";
 
 
 
@@ -152,3 +152,9 @@ void EditUser::on_saveChangesPhoneClicked() {
     QMessageBox::information(this, "Success", "Phone number updated successfully!");
 
 }
+
+void EditUser::on_homePushButton_clicked()
+{
+    emit requestGoBack();
+}
+

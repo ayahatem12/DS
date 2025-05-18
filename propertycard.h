@@ -1,3 +1,4 @@
+
 #ifndef PROPERTYCARD_H
 #define PROPERTYCARD_H
 
@@ -36,7 +37,7 @@ public:
 
 private slots:
     void favoriteButtonClicked();
-
+   void emailButtonClicked();
 private:
     QLabel *titleLabel;
     QLabel *priceLabel;
@@ -56,12 +57,9 @@ private:
     QVBoxLayout *mainLayout;
 
     int cardID;
- PropertyManager& props = PropertyManager::getInstance();
+    PropertyManager& props = PropertyManager::getInstance();
     void setupUI();
     void styleCard();
 };
 
 #endif // PROPERTYCARD_H
-
-
-

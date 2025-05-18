@@ -13,7 +13,7 @@ MainWindow2::MainWindow2(QWidget *parent)
 
     // Load users from file when signup window opens
     User u;
-    u.loadAllUsersFromFile("C:\\DSfinal\\users.json");
+    u.loadAllUsersFromFile("C:\Users\ayayo\Documents\DSprojectAYA\users.json");
 }
 
 
@@ -78,7 +78,7 @@ void MainWindow2::on_signupButton_clicked()
 
     User::allUsers[email.toStdString()] = newUser; // Save with email as key
     User u;
-    u.saveAllUsersToFile("C:\\DSfinal\\users.json");
+    u.saveAllUsersToFile("C:\Users\ayayo\Documents\DSprojectAYA\users.json");
 
     QMessageBox::information(this, "Success", "Account created successfully!");
     parentWidget()->show();

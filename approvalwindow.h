@@ -8,11 +8,10 @@
 #include "Admin.h"
 #include <QLabel>
 #include <propertymanager.h>
+#include "propertycard.h"
+#include "QCheckBox"
 using namespace std;
-namespace Ui {
-class ApprovalWindow;
-}
-
+class PropertyCard;
 class ApprovalWindow : public QDialog
 {
     Q_OBJECT
@@ -24,13 +23,17 @@ public:
 private slots:
     void onApproveClicked();
     void onRejectClicked();
-
+    void setupUI();
     void onHighlightChanged(bool checked);
 private:
-    Ui::ApprovalWindow *ui;
+  //  Ui::ApprovalWindow *ui;
     // PropertyManager& props;
     PropertyManager& props = PropertyManager::getInstance();
-
+    PropertyCard *propertyCard;
+    QPushButton *approveButton;
+    QPushButton *rejectButton;
+    QCheckBox *highlightCheckBox;
+    QVBoxLayout *mainLayout;
     Property currentProperty;
     QLabel* tempMessageLabel = nullptr;
     void showTempMessage(const QString& message);

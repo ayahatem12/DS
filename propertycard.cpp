@@ -4,20 +4,24 @@
 #include <QHBoxLayout>
 #include <QPushButton>
 #include <QFrame>
-
+#include <QDesktopServices>
+#include <QUrl>
+#include <QUrlQuery>
+#include <QDebug>
 PropertyCard::PropertyCard(QWidget *parent) : QWidget(parent)
 {
     setupUI();
     styleCard();
 
     connect(favoriteButton, &QPushButton::clicked, this, &PropertyCard::favoriteButtonClicked);
+    connect(emailButton, &QPushButton::clicked, this, &PropertyCard::emailButtonClicked);
 }
 
 
 
 void PropertyCard::setupUI()
 {
-    // Create labels
+
     titleLabel = new QLabel(this);
     priceLabel = new QLabel(this);
     areaLabel = new QLabel(this);
@@ -31,12 +35,11 @@ void PropertyCard::setupUI()
     imageLabel = new QLabel(this);
     dateLabel=new QLabel(this);
 
-    // Create buttons
     favoriteButton = new QPushButton("♡", this);
     emailButton = new QPushButton("✉️ Email", this);
 
 
-    // Right side (text and buttons)
+
     QVBoxLayout *infoLayout = new QVBoxLayout;
     infoLayout->addWidget(titleLabel);
     infoLayout->addWidget(priceLabel);
@@ -60,9 +63,9 @@ void PropertyCard::setupUI()
 
     infoLayout->addLayout(buttonLayout);
 
-    // Left and right layout
+
     QHBoxLayout *cardLayout = new QHBoxLayout(this);
-    imageLabel->setFixedSize(440, 180);  // You can adjust this
+    imageLabel->setFixedSize(440, 180);
     imageLabel->setStyleSheet("border: 15px solid #eee;");
     imageLabel->setAlignment(Qt::AlignCenter);
 
@@ -94,7 +97,7 @@ void PropertyCard::setupUI()
 
 void PropertyCard::styleCard()
 {
-    // Basic styling - customize as needed
+
     setStyleSheet(R"(
         PropertyCard {
             background-color: rgb(149, 195, 255);
@@ -242,7 +245,7 @@ void PropertyCard::setPropertyData(int id,  const QString &type,const QString &p
                        .arg(months);
     }
 
-    dateLabel->setText(timeText);  // ✅ Show the result
+    dateLabel->setText(timeText);
 
 
     detailsLabel->setText(details);
@@ -256,27 +259,78 @@ void PropertyCard::setPropertyData(int id,  const QString &type,const QString &p
                                            Qt::SmoothTransformation));
     }
 }
-void PropertyCard::favoriteButtonClicked()
-{
+void PropertyCard::favoriteButtonClicked() {
     favoriteButton->setText("♥️");
-    Admin admin= Admin();
+    int id = cardID;
+    auto user = User::getInstance();
 
-    auto& properties = props.getAllProperties();
 
-    qDebug()<<cardID<<"cardsssss";
-    for(unordered_map<int,Property>::iterator it=properties.begin();it!=properties.end();it++){
-        qDebug()<<it->second.getID();
-        if(it->second.getID()==cardID){
-
-            User::getInstance()->addFavorite_Property(it->second);
-            qDebug()<<"enterd if";
+    for (auto& [key, prop] : props.getAllProperties()) {
+        if (prop.getID() == id) {
+            user->addFavorite_Property(prop);
+            break;
         }
     }
 
-    qDebug()<< User::getInstance()->getFavorites().size();
+    User::saveAllUsersToFile();
 }
+void PropertyCard::emailButtonClicked()
+{
+
+    auto& properties = props.getAllProperties();
+    Property* targetProperty = nullptr;
+
+    for (auto& pair : properties) {
+        if (pair.second.getID() == cardID) {
+            targetProperty = &pair.second;
+            break;
+        }
+    }
+
+    if (!targetProperty) {
+        qDebug() << "Error: Property with ID" << cardID << "not found";
+        return;
+    }
 
 
+    string ownerGmailStd = targetProperty->getOwnergmail();
+    if (ownerGmailStd.empty()) {
+        qDebug() << "Error: No owner email found for property ID" << cardID;
+        return;
+    }
+    QString ownerGmail = QString::fromStdString(ownerGmailStd);
 
 
+    QUrl gmailUrl("https://mail.google.com/mail");
 
+    QUrlQuery query;
+    query.addQueryItem("view", "cm");
+    query.addQueryItem("fs", "1");
+    query.addQueryItem("to", ownerGmail);
+
+    QString subject = QString("Property Inquiry ").arg(cardID);
+    query.addQueryItem("su", subject);
+
+
+    QString body = QString("Dear Property Owner,\n\n"
+                           "I am interested in your property\n"
+                           "Could you please provide more details regarding:\n"
+                           "- Availability\n"
+                           "- Pricing\n"
+                           "- Viewing options\n\n"
+                           "Thank you,\n"
+                           "[Your Name]").arg(cardID);
+
+
+    body.replace("\n", "%0A");
+    query.addQueryItem("body", body);
+
+    gmailUrl.setQuery(query);
+
+    qDebug() << "Attempting to open URL:" << gmailUrl.toString();
+
+
+    if(!QDesktopServices ::openUrl(gmailUrl)){
+        qDebug()<<"Error";
+    }
+}

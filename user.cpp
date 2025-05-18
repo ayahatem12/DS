@@ -1,3 +1,4 @@
+
 #include "User.h"
 #include "Property.h"
 #include <fstream>
@@ -37,25 +38,52 @@ string User::getEmail()const { return email; }
 string User::getPhoneNumber()const { return phoneNumber; }
 int User::getUserID() { return userID; }
 User* User::getInstance(){return instance;}
-stack<Property> User::getFavorites(){return fav_properties;}
+vector<Property> User::getFavorites(){return fav_properties;}
 
 unordered_map<string, User>& User::getAllUsers() { return allUsers; }
 
-int User::login(const string& email, const string& pwd) {
-    if(email=="Admin@gmail.com" && pwd=="admin1234"){
+int User::login(const std::string& email, const std::string& pwd) {
+
+    if (email == "Admin@gmail.com" && pwd == "admin1234") {
         return 0;
     }
-    if (allUsers.find(email) != allUsers.end() && allUsers[email].password == pwd) {
-        setInstance( &allUsers[email]);
+
+    auto it = allUsers.find(email);
+    if (it != allUsers.end() && it->second.getPassword() == pwd) {
+        instance = &it->second;
         return 1;
     }
     return -1;
+}
+void User::loadAllUsersFromFile(const QString& filename) {
+    QFile f(filename);
+    if (!f.open(QIODevice::ReadOnly)) return;
+    auto doc = QJsonDocument::fromJson(f.readAll());
+    f.close();
+    if (!doc.isArray()) return;
+
+    allUsers.clear();
+    for (auto val : doc.array()) {
+        User u = fromJson(val.toObject());
+        allUsers[u.getEmail()] = u;
+    }
+}
+void User::saveAllUsersToFile(const QString& filename) {
+    QJsonArray arr;
+    for (auto& [_, u] : allUsers)
+        arr.append(u.toJson());
+    QFile f(filename);
+    if (!f.open(QIODevice::WriteOnly)) {
+        qWarning() << "Cannot write users file:" << f.errorString();
+        return;
+    }
+    f.write(QJsonDocument(arr).toJson());
 }
 
 
 // Add properties to user
 void User::addFavorite_Property(const Property& property) {
-    fav_properties.push(property);
+    fav_properties.push_back(property);
 }
 
 void User::addlisted_property(const Property& property) {
@@ -74,76 +102,49 @@ void User::showProfile() const {
     cout << "Phone Number: " << phoneNumber << endl;
 }
 
-// Convert user to JSON
 QJsonObject User::toJson() const {
     QJsonObject obj;
     obj["username"] = QString::fromStdString(username);
     obj["password"] = QString::fromStdString(password);
-    obj["email"] = QString::fromStdString(email);
-    obj["phone"] = QString::fromStdString(phoneNumber);
+    obj["email"]    = QString::fromStdString(email);
+    obj["phone"]    = QString::fromStdString(phoneNumber);
 
-    QJsonArray propertiesArray;
-    for (const auto& property : my_properties) {
-        propertiesArray.append(property.toJson()); // Assuming Property has a toJson method
-    }
 
-    obj["properties"] = propertiesArray; // Add properties to the JSON object
+    QJsonArray listedArray;
+    for (const auto& p : my_properties)
+        listedArray.append(p.toJson());
+    obj["properties"] = listedArray;
+
+
+    QJsonArray favArray;
+    for (const auto& p : fav_properties)
+        favArray.append(p.toJson());
+    obj["favorites"] = favArray;
+
     return obj;
 }
 
 // Create user from JSON
 User User::fromJson(const QJsonObject& obj) {
-    QJsonArray propertiesArray = obj["properties"].toArray();
-    vector<Property> properties;
 
-    for (int i = 0; i < propertiesArray.size(); ++i) {
-        properties.push_back(Property::fromJson(propertiesArray[i].toObject())); // Assuming Property has a fromJson method
-    }
-
-    return User(
+    User u(
         obj["username"].toString().toStdString(),
         obj["password"].toString().toStdString(),
         obj["email"].toString().toStdString(),
         obj["phone"].toString().toStdString(),
-        properties
+        // my_properties
+        [&]() {
+            vector<Property> v;
+            for (auto val : obj["properties"].toArray())
+                v.push_back(Property::fromJson(val.toObject()));
+            return v;
+        }()
         );
-}
 
-// Save all users to file
-void User::saveAllUsersToFile(const QString& filename) {
-    QJsonArray userArray;
-    for (const auto& pair : allUsers) {
-        userArray.append(pair.second.toJson());
-    }
+    for (auto val : obj["favorites"].toArray())
+        u.fav_properties.push_back(Property::fromJson(val.toObject()));
 
-    QJsonDocument doc(userArray);
-    QFile file(filename);
-    if (file.open(QIODevice::WriteOnly)) {
-        file.write(doc.toJson());
-        file.close();
-    }
-}
-
-// Load all users from file
-void User::loadAllUsersFromFile(const QString& filename) {
-    QFile file(filename);
-    if (!file.open(QIODevice::ReadOnly)) {
-        return;
-    }
-    QByteArray data = file.readAll();
-    file.close();
-
-    QJsonDocument doc = QJsonDocument::fromJson(data);
-    if (doc.isArray()) {
-        QJsonArray arr = doc.array();
-        for (const QJsonValue& val : arr) {
-            if (val.isObject()) {
-                User user = fromJson(val.toObject());
-                allUsers[user.getEmail()] = user;
-
-            }
-        }
-    }
+    return u;
 }
 
 
@@ -182,5 +183,14 @@ vector<Property> User::search(const QString& add,const QString& purpose, const Q
             sameType.push_back(i->second);
         }
     }
-  return sameType;
-    }
+    return sameType;
+}
+bool User::isFavorited(int propertyID) const {
+    return std::any_of(
+        fav_properties.begin(), fav_properties.end(),
+        [propertyID](const Property& p){
+            return p.getID() == propertyID;
+        }
+        );
+}
+

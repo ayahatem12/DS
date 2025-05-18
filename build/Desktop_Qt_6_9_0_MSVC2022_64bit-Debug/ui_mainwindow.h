@@ -62,14 +62,14 @@ public:
     QWidget *pricePopup;
     QLineEdit *minPrice;
     QLineEdit *maxPrice;
-    QLabel *favoriteLabel;
     QPushButton *profilePushButton;
     QWidget *verticalLayoutWidget;
     QVBoxLayout *verticalLayout;
     QListWidget *listWidget;
-    QPushButton *homePushButton;
     QPushButton *adddPropertyButton;
     QPushButton *comparePropertyButton;
+    QPushButton *favoritePushButton;
+    QLabel *label;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -89,7 +89,7 @@ public:
         homeLabel = new QLabel(centralwidget);
         homeLabel->setObjectName("homeLabel");
         homeLabel->setGeometry(QRect(80, -10, 111, 71));
-        homeLabel->setPixmap(QPixmap(QString::fromUtf8(":/images/images/download3.png")));
+        homeLabel->setPixmap(QPixmap(QString::fromUtf8(":/images/images/WhatsApp Image 2025-05-17 at 22.56.17_1575fd23.jpg")));
         homeLabel->setScaledContents(true);
         label_2 = new QLabel(centralwidget);
         label_2->setObjectName("label_2");
@@ -147,7 +147,7 @@ public:
         typeCombo->addItem(QString());
         typeCombo->addItem(QString());
         typeCombo->setObjectName("typeCombo");
-        typeCombo->setGeometry(QRect(710, 20, 161, 51));
+        typeCombo->setGeometry(QRect(720, 20, 161, 51));
         typeCombo->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
         typeCombo->setStyleSheet(QString::fromUtf8(" border: 2px solid rgb(0, 0, 127)\n"
 ";  /* Blue border */\n"
@@ -363,15 +363,9 @@ public:
 "color:rgb(0, 0, 127);\n"
 "      }\n"
 ""));
-        favoriteLabel = new QLabel(centralwidget);
-        favoriteLabel->setObjectName("favoriteLabel");
-        favoriteLabel->setGeometry(QRect(1420, 20, 31, 21));
-        favoriteLabel->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
-        favoriteLabel->setPixmap(QPixmap(QString::fromUtf8(":/images/images/images.png")));
-        favoriteLabel->setScaledContents(true);
         profilePushButton = new QPushButton(centralwidget);
         profilePushButton->setObjectName("profilePushButton");
-        profilePushButton->setGeometry(QRect(1470, 0, 61, 51));
+        profilePushButton->setGeometry(QRect(1330, 0, 61, 51));
         profilePushButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
         profilePushButton->setStyleSheet(QString::fromUtf8("QPushButton {\n"
 "    background: transparent;\n"
@@ -396,15 +390,6 @@ public:
 
         verticalLayout->addWidget(listWidget);
 
-        homePushButton = new QPushButton(centralwidget);
-        homePushButton->setObjectName("homePushButton");
-        homePushButton->setGeometry(QRect(80, -10, 111, 71));
-        homePushButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
-        homePushButton->setStyleSheet(QString::fromUtf8("QPushButton {\n"
-"    background: transparent;\n"
-"    border: none;\n"
-"}"));
-        homePushButton->setCheckable(true);
         adddPropertyButton = new QPushButton(centralwidget);
         adddPropertyButton->setObjectName("adddPropertyButton");
         adddPropertyButton->setGeometry(QRect(390, 10, 171, 41));
@@ -433,6 +418,24 @@ public:
 "        font:  15pt \"Segoe UI\";\n"
 "\n"
 "        }"));
+        favoritePushButton = new QPushButton(centralwidget);
+        favoritePushButton->setObjectName("favoritePushButton");
+        favoritePushButton->setGeometry(QRect(840, 10, 251, 41));
+        favoritePushButton->setStyleSheet(QString::fromUtf8("QPushButton{color:rgb(167, 167, 167);\n"
+"font: 15pt \"Segoe UI\";\n"
+"border:none;\n"
+"}\n"
+"QPushButton:hover{\n"
+"color:\n"
+"rgb(149, 195, 255);\n"
+"        font:  15pt \"Segoe UI\";\n"
+"\n"
+"        }"));
+        label = new QLabel(centralwidget);
+        label->setObjectName("label");
+        label->setGeometry(QRect(1340, 0, 51, 51));
+        label->setPixmap(QPixmap(QString::fromUtf8(":/images/images/WhatsApp Image 2025-05-17 at 22.56.19_c0b48138.jpg")));
+        label->setScaledContents(true);
         MainWindow->setCentralWidget(centralwidget);
         profileLabel->raise();
         homeLabel->raise();
@@ -441,12 +444,12 @@ public:
         frame->raise();
         bedBathPopup->raise();
         pricePopup->raise();
-        favoriteLabel->raise();
         profilePushButton->raise();
         verticalLayoutWidget->raise();
-        homePushButton->raise();
         adddPropertyButton->raise();
         comparePropertyButton->raise();
+        favoritePushButton->raise();
+        label->raise();
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
         menubar->setGeometry(QRect(0, 0, 1560, 25));
@@ -499,11 +502,11 @@ public:
         radioBed4->setText(QCoreApplication::translate("MainWindow", "4", nullptr));
         minPrice->setPlaceholderText(QCoreApplication::translate("MainWindow", "Min.Price (EGP)", nullptr));
         maxPrice->setPlaceholderText(QCoreApplication::translate("MainWindow", "Max.Price (EGP)", nullptr));
-        favoriteLabel->setText(QString());
         profilePushButton->setText(QString());
-        homePushButton->setText(QString());
         adddPropertyButton->setText(QCoreApplication::translate("MainWindow", "Add Property", nullptr));
         comparePropertyButton->setText(QCoreApplication::translate("MainWindow", "Compare Properties", nullptr));
+        favoritePushButton->setText(QCoreApplication::translate("MainWindow", "Favorites Properties", nullptr));
+        label->setText(QString());
     } // retranslateUi
 
 };

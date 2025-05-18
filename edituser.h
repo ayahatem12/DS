@@ -7,8 +7,10 @@
 #include <string>
 #include <vector>
 #include "User.h"
+#include "ui_edituser.h"
 
 namespace Ui {
+
 class EditUser;
 }
 
@@ -34,9 +36,13 @@ private slots:
     void on_saveChangesPasswordClicked();
     void on_saveChangesPhoneClicked();
 
+    void on_homePushButton_clicked();
+
 private:
     Ui::EditUser *ui;  // Pointer to the UI object
     EditUser *editUserWindow;
+signals:
+    void requestGoBack();
 };
 
 #endif // EDITUSER_H

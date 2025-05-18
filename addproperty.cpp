@@ -8,7 +8,6 @@
 #include"Admin.h"
 #include <QMessageBox>
 #include "addproperty.h"
-#include "ui_addproperty.h"
 #include"Property.h"
 #include <QMessageBox>
 #include<QMap>
@@ -16,7 +15,7 @@
 #include <QDebug>
 #include <QFileDialog>
 #include <QPixmap>
-
+#include<user.h>
 addproperty::addproperty(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::addproperty)
@@ -107,6 +106,7 @@ void addproperty::onSaveClicked()
     newProperty.setImagePath(imagePath.toStdString());
 
     newProperty.setAddress(government.toStdString(), region.toStdString(), streetNo.toStdString());
+    newProperty.setOwnergmail(User::getInstance()->getEmail());
     props.addToPending(newProperty);
     Admin admin;
 

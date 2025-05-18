@@ -23,7 +23,7 @@ private:
     int square_footage, area, RoomsNo, BathroomsNo, price;
     static int PropertyID;
     int propID;
-    string PayMethod, PropertyDescription, PropertyType, purpose;
+    string  PropertyDescription, PropertyType, purpose;
     Address add;
     bool highlighted;
     time_t approvalDate;
@@ -34,7 +34,7 @@ private:
 
 public:
     Property(); // Default constructor
-    Property( Address add, int square_footage, int area, int RoomsNo, int BathroomsNo, int price, string PayMethod, string description, string type, bool garage, bool garden, bool pool, string purpose);
+    Property( Address add, int square_footage, int area, int RoomsNo, int BathroomsNo, int price,  string description, string type, bool garage, bool garden, bool pool, string purpose);
 
     // Setter functions
     void setAddress(string government, string region, string streetNo);
@@ -43,7 +43,7 @@ public:
     void setRoomsNo(int RoomsNo);
     void setBathroomsNo(int Bathrooms);
     void setPrice(int price);
-    void setPayMethod(string PayMethod);
+
     void setDescription(string Description);
     void setPropertyType(string type);
     void setGarden(bool garden);
@@ -66,7 +66,7 @@ public:
     int getRoomsNo() const;
     int getBathroomsNo() const;
     int getPrice() const;
-    string getPayMethod() const;
+
     string getDescription() const;
     string getPropertyType() const;
     bool hasGarden() const;

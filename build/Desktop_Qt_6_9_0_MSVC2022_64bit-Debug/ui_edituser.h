@@ -52,6 +52,7 @@ public:
     QPushButton *saveChangesPhoneButton;
     QLabel *label_10;
     QPushButton *editUsernameButton;
+    QPushButton *homePushButton;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -371,10 +372,19 @@ public:
 "    background-color: #5aa8cc;\n"
 "}\n"
 ""));
+        homePushButton = new QPushButton(centralwidget);
+        homePushButton->setObjectName("homePushButton");
+        homePushButton->setGeometry(QRect(80, -10, 111, 71));
+        homePushButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        homePushButton->setStyleSheet(QString::fromUtf8("QPushButton {\n"
+"    background: transparent;\n"
+"    border: none;\n"
+"}"));
+        homePushButton->setCheckable(true);
         EditUser->setCentralWidget(centralwidget);
         menubar = new QMenuBar(EditUser);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 1639, 26));
+        menubar->setGeometry(QRect(0, 0, 1639, 25));
         EditUser->setMenuBar(menubar);
         statusbar = new QStatusBar(EditUser);
         statusbar->setObjectName("statusbar");
@@ -406,6 +416,7 @@ public:
         saveChangesPhoneButton->setText(QCoreApplication::translate("EditUser", "Save Changes", nullptr));
         label_10->setText(QString());
         editUsernameButton->setText(QCoreApplication::translate("EditUser", "Edit Username", nullptr));
+        homePushButton->setText(QString());
     } // retranslateUi
 
 };

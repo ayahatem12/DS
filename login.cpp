@@ -1,3 +1,4 @@
+
 #include "Login.h"
 #include "ui_Login.h"
 #include <QMessageBox>
@@ -10,7 +11,7 @@ MainWindow3::MainWindow3(QWidget *parent)
     ,adminptr(nullptr)
 {
     ui->setupUi(this);
-    setWindowTitle("Third Window");  // Optional: Set window title
+    setWindowTitle("Third Window");
 }
 
 MainWindow3::~MainWindow3()
@@ -28,23 +29,38 @@ void MainWindow3::on_loginButton_clicked()
         return;
     }
 
-    User u;
-    u.loadAllUsersFromFile("C:\\DSfinal\\users.json");  // Load users before login
-    if (u.login(email.toStdString(), password.toStdString())==0){
-        if(!adminptr){
-            adminptr=new Admindash(admin, this );
+
+    User::loadAllUsersFromFile("C:\Users\ayayo\Documents\DSprojectAYA\users.json");
+
+
+    int res = User::login(email.toStdString(), password.toStdString());
+
+    if (res == 0) {
+
+        if (!adminptr) {
+            adminptr = new Admindash( this);
         }
         adminptr->show();
         this->hide();
     }
+    else if (res == 1) {
 
-    else if (u.login(email.toStdString(), password.toStdString())==1) {
         if (!wptr) {
-            wptr = new MainWindow();  // Create dashboard window if not created yet
+            wptr = new MainWindow();
         }
         wptr->show();
         this->hide();
-    } else {
-        QMessageBox::warning(this, "Login Failed", "The username or password is incorrect.");
+    }
+    else {
+       // QMessageBox::warning(this, "Login Failed", "The username or password is incorrect.");
+        QMessageBox msgBox(this); // Explicit parent
+        msgBox.setStyleSheet("QLabel{color: black; font-family: Arial; font-size: 12pt;}");
+        msgBox.setWindowTitle("Login Failed");
+        msgBox.setText("The username or password is incorrect.");
+        msgBox.setIcon(QMessageBox::Warning);
+        msgBox.exec(); // This should block until dismissed
+
+        // Program continues here after OK is clicked
+        return;
     }
 }

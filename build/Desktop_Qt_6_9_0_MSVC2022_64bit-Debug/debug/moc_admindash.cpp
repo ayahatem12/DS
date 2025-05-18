@@ -40,13 +40,19 @@ template <> constexpr inline auto Admindash::qt_create_metaobjectdata<qt_meta_ta
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
         "Admindash",
+        "on_ApplyChanges_clicked",
+        "",
         "on_approveButton_clicked",
-        ""
+        "on_usersButton_clicked"
     };
 
     QtMocHelpers::UintData qt_methods {
-        // Slot 'on_approveButton_clicked'
+        // Slot 'on_ApplyChanges_clicked'
         QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_approveButton_clicked'
+        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_usersButton_clicked'
+        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -70,7 +76,9 @@ void Admindash::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, v
     auto *_t = static_cast<Admindash *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
-        case 0: _t->on_approveButton_clicked(); break;
+        case 0: _t->on_ApplyChanges_clicked(); break;
+        case 1: _t->on_approveButton_clicked(); break;
+        case 2: _t->on_usersButton_clicked(); break;
         default: ;
         }
     }
@@ -96,14 +104,14 @@ int Admindash::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 1)
+        if (_id < 3)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 1;
+        _id -= 3;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 1)
+        if (_id < 3)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 1;
+        _id -= 3;
     }
     return _id;
 }

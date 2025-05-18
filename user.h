@@ -1,3 +1,4 @@
+
 #ifndef USER_H
 #define USER_H
 
@@ -15,6 +16,7 @@
 #include"Admin.h"
 #include"admindash.h"
 #include "propertymanager.h"
+
 using namespace std;
 
 class User {
@@ -24,7 +26,7 @@ private:
     string password;
     string email;
     string phoneNumber;
-    stack<Property> fav_properties;
+    vector<Property> fav_properties;
     vector<Property> my_properties;
     static User* instance;
     // User& operator=(const User&) = delete;
@@ -57,27 +59,30 @@ public:
     vector<string> getPropertyIDs()const ;
     static  unordered_map<string,User>& getAllUsers();
     static User* getInstance();
-    stack<Property> getFavorites();
+    vector<Property> getFavorites();
 
-    // Methods
-    int login( const string& uname, const string& pwd) ;
+    static int login(const std::string& email, const std::string& pwd);
     // static void User::addUser(const User& newUser);
     void addFavorite_Property(const Property& property);
     void addlisted_property(const Property& property);
     void updateProfile(const string& newUsername, const string& newPassword);
 
     void showProfile() const;
-    static void loadAllUsersFromFile(const QString& filename);
-    static void saveAllUsersToFile(const QString& filename);
+    static void saveAllUsersToFile(const QString& filename = "users.json");
+    static void loadAllUsersFromFile(const QString& filename = "users.json");
+    const vector<Property>& getFavorites() const { return fav_properties; }
+
     QJsonObject toJson() const;
     static User fromJson(const QJsonObject& obj);
 
+
+    bool isFavorited(int propertyID) const;
     // vector<Property>searchByPurpose(QString purpose,Admindash& adminn);
 
 
 
     vector<Property> search(const QString& add,const QString& purpose, const QString& type,int beds, int baths, int minPrice, int maxPrice, Admin& admin);
     //PropertyManager& props = PropertyManager::getInstance();
-PropertyManager* props;
+    PropertyManager* props;
 };
 #endif // USER_H

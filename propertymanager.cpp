@@ -13,47 +13,33 @@ void PropertyManager::addToPending(const Property& prop) {
 
 
 void PropertyManager::approveNextProperty() {
-    qDebug() << "=== APPROVE START ===";
-    qDebug() << "Pending queue size:" << pendingQueue.size();
-    qDebug() << "All properties size:" << allProperties.size();
 
     if (!pendingQueue.empty()) {
         try {
             Property approved = pendingQueue.front();
 
             int id = pendingQueue.front().getID();
-            qDebug() << "Processing property ID:" << id;
 
-
-           /* if (allProperties.count(id) == 0) {
-                qCritical() << "ERROR: Property" << id << "not found in allProperties!";
-                return;
-            }
-
-            Property& approved = allProperties.at(id);
-            qDebug() << "Property found. Current highlight:" << approved.IsHighlighted();
-*/
             approved.setApprovalDate(time(nullptr));
 
             if (approved.IsHighlighted()) {
-                qDebug() << "Adding to highlighted";
+
                 highlightedprops.push(approved);
             } else {
-                qDebug() << "Adding to approved";
+
                 approvedStack.push(approved);
             }
           allProperties.emplace(id, approved);
             pendingQueue.pop();
-            qDebug() << "Approval successful. New pending size:" << pendingQueue.size();
 
         } catch (const std::exception& e) {
             qCritical() << "EXCEPTION in approval:" << e.what();
             throw;
         }
     } else {
-        qDebug() << "No properties to approve";
+
     }
-    qDebug() << "=== APPROVE END ===";
+
 }
 
 void PropertyManager::rejectNextProperty() {
@@ -115,4 +101,30 @@ void PropertyManager::setAllAddress(){
 }
 set<string>& PropertyManager::getALLAddress(){
     return allAddress;
+}
+
+bool PropertyManager::removeProperty(int id) {
+    auto it = allProperties.find(id);
+    if (it != allProperties.end()) {
+        allProperties.erase(it);
+        //savePropertiesToFile();  // Persist changes
+        return true;
+    }
+    return false;
+}
+bool PropertyManager::updatePropertyPrice(int id, int newPrice) {
+    auto it = allProperties.find(id);
+    if (it != allProperties.end()) {
+        // Create a modified copy
+        Property updatedProp = it->second;
+        updatedProp.setPrice(newPrice);
+
+        // Update in map
+        it->second = updatedProp;
+
+        // Persist to file
+
+        return true;
+    }
+    return false;
 }

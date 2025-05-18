@@ -1,24 +1,24 @@
 [
     {
-        "ID": 3,
+        "ID": 2,
+        "Ownergmail": "aya@gmail.com",
         "address": {
-            "government": "23131",
-            "region": "63231",
-            "streetNo": "53235"
+            "government": "cairo",
+            "region": "helio",
+            "streetNo": "22"
         },
-        "approval_time": "2025-05-13 02:51:18",
-        "area": 5463654,
-        "bathrooms_no": 64564,
-        "description": "SLKJKLKJKLMKL",
-        "has_garage": true,
+        "approval_time": "2025-05-18 07:20:00",
+        "area": 123,
+        "bathrooms_no": 2,
+        "description": "dfaf",
+        "has_garage": false,
         "has_garden": false,
-        "has_pool": false,
-        "image_path": "C:/Users/ayayo/Pictures/.........2.png",
-        "pay_method": "Not specified",
-        "price": 2323,
-        "property_type": "Duplex",
-        "purpose": "Rent",
-        "rooms_no": 32223,
-        "square_footage": 32132
+        "has_pool": true,
+        "image_path": "C:/Users/ayayo/Pictures/fire6.png",
+        "price": 10000000,
+        "property_type": "Villa",
+        "purpose": "Sell",
+        "rooms_no": 55,
+        "square_footage": 33
     }
 ]

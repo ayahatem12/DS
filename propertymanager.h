@@ -15,7 +15,7 @@ public:
     stack<Property> & getHighlightedprops();
     static PropertyManager& getInstance();
     Property& getCurrentPendingProperty();
-
+//bool updateProperty(int id, const Property& updatedProperty);
    // PropertyManager& props = PropertyManager::getInstance();
     void approveNextProperty();
     void rejectNextProperty();
@@ -23,7 +23,10 @@ public:
     void toggleHighlight( bool highlight);
     bool hasPendingProperties() const;
     void setAllAddress();
+   // bool updateProperty(int id, const Property& updatedProperty);
+  bool updatePropertyPrice(int id, int newPrice);
     set<string>& getALLAddress();
+     bool removeProperty(int id);
 private:
     queue<Property> pendingQueue;
     stack<Property> approvedStack;

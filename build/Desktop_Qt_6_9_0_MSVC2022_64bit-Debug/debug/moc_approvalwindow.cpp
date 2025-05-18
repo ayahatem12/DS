@@ -43,6 +43,7 @@ template <> constexpr inline auto ApprovalWindow::qt_create_metaobjectdata<qt_me
         "onApproveClicked",
         "",
         "onRejectClicked",
+        "setupUI",
         "onHighlightChanged",
         "checked"
     };
@@ -52,9 +53,11 @@ template <> constexpr inline auto ApprovalWindow::qt_create_metaobjectdata<qt_me
         QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onRejectClicked'
         QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'setupUI'
+        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onHighlightChanged'
-        QtMocHelpers::SlotData<void(bool)>(4, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::Bool, 5 },
+        QtMocHelpers::SlotData<void(bool)>(5, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Bool, 6 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
@@ -81,7 +84,8 @@ void ApprovalWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _
         switch (_id) {
         case 0: _t->onApproveClicked(); break;
         case 1: _t->onRejectClicked(); break;
-        case 2: _t->onHighlightChanged((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
+        case 2: _t->setupUI(); break;
+        case 3: _t->onHighlightChanged((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
         default: ;
         }
     }
@@ -106,14 +110,14 @@ int ApprovalWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 3)
+        if (_id < 4)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 3;
+        _id -= 4;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 3)
+        if (_id < 4)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 3;
+        _id -= 4;
     }
     return _id;
 }

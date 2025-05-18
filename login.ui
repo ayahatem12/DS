@@ -21,47 +21,6 @@
 background-color: rgb(255, 255, 255);</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QLabel" name="label">
-    <property name="geometry">
-     <rect>
-      <x>470</x>
-      <y>10</y>
-      <width>91</width>
-      <height>71</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string/>
-    </property>
-    <property name="pixmap">
-     <pixmap>../Downloads/loginProfile .png</pixmap>
-    </property>
-    <property name="scaledContents">
-     <bool>true</bool>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_5">
-    <property name="geometry">
-     <rect>
-      <x>450</x>
-      <y>20</y>
-      <width>131</width>
-      <height>91</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">raduis:50 pt</string>
-    </property>
-    <property name="text">
-     <string/>
-    </property>
-    <property name="pixmap">
-     <pixmap>:/pic/img/loginProfile.png</pixmap>
-    </property>
-    <property name="scaledContents">
-     <bool>true</bool>
-    </property>
-   </widget>
    <widget class="QLabel" name="label_6">
     <property name="geometry">
      <rect>
@@ -75,7 +34,7 @@ background-color: rgb(255, 255, 255);</string>
      <string/>
     </property>
     <property name="pixmap">
-     <pixmap resource="Resources.qrc">:/images/images/loginbackground.jpg</pixmap>
+     <pixmap resource="resources.qrc">:/images/images/WhatsApp Image 2025-05-17 at 22.56.19_93cc73cd.jpg</pixmap>
     </property>
     <property name="scaledContents">
      <bool>true</bool>
@@ -181,7 +140,7 @@ color: rgb(255, 255, 255);
      </property>
      <property name="styleSheet">
       <string notr="true">border-bottom:2px solid rgb(221, 221, 221);
-color:black;</string>
+color: rgb(0, 0, 0);</string>
      </property>
      <property name="placeholderText">
       <string>Email</string>
@@ -198,7 +157,7 @@ color:black;</string>
      </property>
      <property name="styleSheet">
       <string notr="true">border-bottom:2px solid rgb(221, 221, 221);
-color:black;</string>
+color: rgb(0, 0, 0);</string>
      </property>
      <property name="echoMode">
       <enum>QLineEdit::EchoMode::Password</enum>
@@ -250,6 +209,28 @@ rgb(149, 195, 255);
       <string>Signup</string>
      </property>
     </widget>
+    <widget class="QLabel" name="label">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>40</y>
+       <width>101</width>
+       <height>81</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">border-color: rgb(255, 255, 255);</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="pixmap">
+      <pixmap resource="resources.qrc">:/images/images/WhatsApp Image 2025-05-17 at 22.56.19_c0b48138.jpg</pixmap>
+     </property>
+     <property name="scaledContents">
+      <bool>true</bool>
+     </property>
+    </widget>
    </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
@@ -265,7 +246,7 @@ rgb(149, 195, 255);
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
  <resources>
-  <include location="Resources.qrc"/>
+  <include location="resources.qrc"/>
  </resources>
  <connections/>
 </ui>

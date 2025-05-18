@@ -26,8 +26,6 @@ class Ui_MainWindow3
 {
 public:
     QWidget *centralwidget;
-    QLabel *label;
-    QLabel *label_5;
     QLabel *label_6;
     QFrame *frame_2;
     QLabel *label_8;
@@ -37,6 +35,7 @@ public:
     QLineEdit *Password;
     QLabel *label_7;
     QPushButton *loginButton_2;
+    QLabel *label;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -50,21 +49,10 @@ public:
 "background-color: rgb(255, 255, 255);"));
         centralwidget = new QWidget(MainWindow3);
         centralwidget->setObjectName("centralwidget");
-        label = new QLabel(centralwidget);
-        label->setObjectName("label");
-        label->setGeometry(QRect(470, 10, 91, 71));
-        label->setPixmap(QPixmap(QString::fromUtf8("../Downloads/loginProfile .png")));
-        label->setScaledContents(true);
-        label_5 = new QLabel(centralwidget);
-        label_5->setObjectName("label_5");
-        label_5->setGeometry(QRect(450, 20, 131, 91));
-        label_5->setStyleSheet(QString::fromUtf8("raduis:50 pt"));
-        label_5->setPixmap(QPixmap(QString::fromUtf8(":/pic/img/loginProfile.png")));
-        label_5->setScaledContents(true);
         label_6 = new QLabel(centralwidget);
         label_6->setObjectName("label_6");
         label_6->setGeometry(QRect(770, 40, 641, 611));
-        label_6->setPixmap(QPixmap(QString::fromUtf8(":/images/images/loginbackground.jpg")));
+        label_6->setPixmap(QPixmap(QString::fromUtf8(":/images/images/WhatsApp Image 2025-05-17 at 22.56.19_93cc73cd.jpg")));
         label_6->setScaledContents(true);
         frame_2 = new QFrame(centralwidget);
         frame_2->setObjectName("frame_2");
@@ -109,12 +97,12 @@ public:
         email->setObjectName("email");
         email->setGeometry(QRect(70, 200, 261, 31));
         email->setStyleSheet(QString::fromUtf8("border-bottom:2px solid rgb(221, 221, 221);\n"
-"color:black;"));
+"color: rgb(0, 0, 0);"));
         Password = new QLineEdit(frame_2);
         Password->setObjectName("Password");
         Password->setGeometry(QRect(70, 290, 251, 31));
         Password->setStyleSheet(QString::fromUtf8("border-bottom:2px solid rgb(221, 221, 221);\n"
-"color:black;"));
+"color: rgb(0, 0, 0);"));
         Password->setEchoMode(QLineEdit::EchoMode::Password);
         label_7 = new QLabel(frame_2);
         label_7->setObjectName("label_7");
@@ -133,6 +121,12 @@ public:
 "rgb(149, 195, 255);\n"
 "\n"
 "}"));
+        label = new QLabel(frame_2);
+        label->setObjectName("label");
+        label->setGeometry(QRect(20, 40, 101, 81));
+        label->setStyleSheet(QString::fromUtf8("border-color: rgb(255, 255, 255);"));
+        label->setPixmap(QPixmap(QString::fromUtf8(":/images/images/WhatsApp Image 2025-05-17 at 22.56.19_c0b48138.jpg")));
+        label->setScaledContents(true);
         MainWindow3->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow3);
         menubar->setObjectName("menubar");
@@ -150,8 +144,6 @@ public:
     void retranslateUi(QMainWindow *MainWindow3)
     {
         MainWindow3->setWindowTitle(QCoreApplication::translate("MainWindow3", "MainWindow", nullptr));
-        label->setText(QString());
-        label_5->setText(QString());
         label_6->setText(QString());
         label_8->setText(QCoreApplication::translate("MainWindow3", "   Login ", nullptr));
         label_9->setText(QCoreApplication::translate("MainWindow3", " Login in to continue", nullptr));
@@ -160,6 +152,7 @@ public:
         Password->setPlaceholderText(QCoreApplication::translate("MainWindow3", "Password", nullptr));
         label_7->setText(QCoreApplication::translate("MainWindow3", "Don't have an account?", nullptr));
         loginButton_2->setText(QCoreApplication::translate("MainWindow3", "Signup", nullptr));
+        label->setText(QString());
     } // retranslateUi
 
 };
